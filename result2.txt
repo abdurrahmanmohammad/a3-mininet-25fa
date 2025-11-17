@@ -1,0 +1,200 @@
+################################################################################################################################
+################################################################################################################################
+##################################################          Run 1           ##################################################
+################################################################################################################################
+################################################################################################################################
+ubuntu@assisting-frog:~/mininet/examples$ sudo python3 exp2.py 
+*** Creating network
+*** Adding controller
+*** Adding hosts:
+h1 h2 h3 
+*** Adding switches:
+s1 s2 
+*** Adding links:
+(h1, s1) (h2, s1) (s1, s2) (s2, h3) 
+*** Configuring hosts
+h1 h2 h3 
+*** Starting controller
+c0 
+*** Starting 2 switches
+s1 s2 ...
+*** Starting CLI:
+mininet> h1 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=7.57 ms
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 7.569/7.569/7.569/0.000 ms
+mininet> h2 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+From 10.0.0.2 icmp_seq=1 Destination Host Unreachable
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+mininet> exit
+*** Stopping 1 controllers
+c0 
+*** Stopping 4 links
+....
+*** Stopping 2 switches
+s1 s2 
+*** Stopping 3 hosts
+h1 h2 h3 
+*** Done
+ubuntu@assisting-frog:~/mininet/examples$ 
+
+
+
+
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl show s1
+OFPT_FEATURES_REPLY (xid=0x2): dpid:0000000000000001
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS QUEUE_STATS ARP_MATCH_IP
+actions: output enqueue set_vlan_vid set_vlan_pcp strip_vlan mod_dl_src mod_dl_dst mod_nw_src mod_nw_dst mod_nw_tos mod_tp_src mod_tp_dst
+ 1(s1-eth1): addr:52:6c:6e:9e:71:5a
+     config:     0
+     state:      0
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(s1-eth2): addr:82:04:bd:52:9b:56
+     config:     0
+     state:      0
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 3(s1-eth3): addr:32:fa:96:a0:fe:13
+     config:     0
+     state:      0
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(s1): addr:9a:3c:f2:2f:43:45
+     config:     PORT_DOWN
+     state:      LINK_DOWN
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (xid=0x4): frags=normal miss_send_len=0
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl dump-flows s1
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl add-flow s1 "in_port=2, actions=drop"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl add-flow s1 "in_port=1, actions=output:3"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl dump-flows s1
+ cookie=0x0, duration=10.363s, table=0, n_packets=0, n_bytes=0, in_port="s1-eth2" actions=drop
+ cookie=0x0, duration=4.561s, table=0, n_packets=0, n_bytes=0, in_port="s1-eth1" actions=output:"s1-eth3"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl dump-flows s1
+ cookie=0x0, duration=7.008s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=92:3f:a1:3d:54:88,dl_dst=5a:ea:1f:55:86:fd,arp_spa=10.0.0.3,arp_tpa=10.0.0.1,arp_op=2 actions=output:"s1-eth1"
+ cookie=0x0, duration=1.796s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=92:3f:a1:3d:54:88,dl_dst=5a:ea:1f:55:86:fd,arp_spa=10.0.0.3,arp_tpa=10.0.0.1,arp_op=1 actions=output:"s1-eth1"
+ cookie=0x0, duration=7.003s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,icmp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=92:3f:a1:3d:54:88,dl_dst=5a:ea:1f:55:86:fd,nw_src=10.0.0.3,nw_dst=10.0.0.1,nw_tos=0,icmp_type=0,icmp_code=0 actions=output:"s1-eth1"
+ cookie=0x0, duration=22.826s, table=0, n_packets=4, n_bytes=196, in_port="s1-eth2" actions=drop
+ cookie=0x0, duration=17.024s, table=0, n_packets=4, n_bytes=252, in_port="s1-eth1" actions=output:"s1-eth3"
+ubuntu@assisting-frog:~/mininet/examples$ 
+
+################################################################################################################################
+################################################################################################################################
+##################################################          Run 2           ##################################################
+################################################################################################################################
+################################################################################################################################
+
+ubuntu@assisting-frog:~/mininet/examples$ sudo python3 exp2.py 
+*** Creating network
+*** Adding controller
+*** Adding hosts:
+h1 h2 h3 
+*** Adding switches:
+s1 s2 
+*** Adding links:
+(h1, s1) (h2, s1) (s1, s2) (s2, h3) 
+*** Configuring hosts
+h1 h2 h3 
+*** Starting controller
+c0 
+*** Starting 2 switches
+s1 s2 ...
+*** Starting CLI:
+mininet> h1 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=3.26 ms
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 3.255/3.255/3.255/0.000 ms
+mininet> h2 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=4.57 ms
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 4.570/4.570/4.570/0.000 ms
+mininet> h1 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=3.63 ms
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 3.634/3.634/3.634/0.000 ms
+mininet> h1 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=0.545 ms
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 0.545/0.545/0.545/0.000 ms
+mininet> h2 ping -c 1 h3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+
+--- 10.0.0.3 ping statistics ---
+1 packets transmitted, 0 received, 100% packet loss, time 0ms
+
+mininet> 
+
+
+
+
+
+
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl show s1
+OFPT_FEATURES_REPLY (xid=0x2): dpid:0000000000000001
+n_tables:254, n_buffers:0
+capabilities: FLOW_STATS TABLE_STATS PORT_STATS QUEUE_STATS ARP_MATCH_IP
+actions: output enqueue set_vlan_vid set_vlan_pcp strip_vlan mod_dl_src mod_dl_dst mod_nw_src mod_nw_dst mod_nw_tos mod_tp_src mod_tp_dst
+ 1(s1-eth1): addr:d2:46:75:dc:9b:b6
+     config:     0
+     state:      0
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 2(s1-eth2): addr:42:f2:92:d9:c9:18
+     config:     0
+     state:      0
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ 3(s1-eth3): addr:da:3b:a2:9b:45:88
+     config:     0
+     state:      0
+     current:    10GB-FD COPPER
+     speed: 10000 Mbps now, 0 Mbps max
+ LOCAL(s1): addr:22:9c:4f:75:cc:4c
+     config:     PORT_DOWN
+     state:      LINK_DOWN
+     speed: 0 Mbps now, 0 Mbps max
+OFPT_GET_CONFIG_REPLY (xid=0x4): frags=normal miss_send_len=0
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl dump-flows s1
+ cookie=0x0, duration=32.671s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=82:6d:74:74:b9:7f,arp_spa=10.0.0.3,arp_tpa=10.0.0.1,arp_op=2 actions=output:"s1-eth1"
+ cookie=0x0, duration=28.305s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=72:0f:ec:7d:87:aa,arp_spa=10.0.0.3,arp_tpa=10.0.0.2,arp_op=2 actions=output:"s1-eth2"
+ cookie=0x0, duration=27.429s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=82:6d:74:74:b9:7f,arp_spa=10.0.0.3,arp_tpa=10.0.0.1,arp_op=1 actions=output:"s1-eth1"
+ cookie=0x0, duration=27.429s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth1",vlan_tci=0x0000,dl_src=82:6d:74:74:b9:7f,dl_dst=e2:03:64:5a:09:51,arp_spa=10.0.0.1,arp_tpa=10.0.0.3,arp_op=2 actions=output:"s1-eth3"
+ cookie=0x0, duration=23.075s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=72:0f:ec:7d:87:aa,arp_spa=10.0.0.3,arp_tpa=10.0.0.2,arp_op=1 actions=output:"s1-eth2"
+ cookie=0x0, duration=23.075s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth2",vlan_tci=0x0000,dl_src=72:0f:ec:7d:87:aa,dl_dst=e2:03:64:5a:09:51,arp_spa=10.0.0.2,arp_tpa=10.0.0.3,arp_op=2 actions=output:"s1-eth3"
+ cookie=0x0, duration=32.670s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,icmp,in_port="s1-eth1",vlan_tci=0x0000,dl_src=82:6d:74:74:b9:7f,dl_dst=e2:03:64:5a:09:51,nw_src=10.0.0.1,nw_dst=10.0.0.3,nw_tos=0,icmp_type=8,icmp_code=0 actions=output:"s1-eth3"
+ cookie=0x0, duration=32.670s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,icmp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=82:6d:74:74:b9:7f,nw_src=10.0.0.3,nw_dst=10.0.0.1,nw_tos=0,icmp_type=0,icmp_code=0 actions=output:"s1-eth1"
+ cookie=0x0, duration=28.305s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,icmp,in_port="s1-eth2",vlan_tci=0x0000,dl_src=72:0f:ec:7d:87:aa,dl_dst=e2:03:64:5a:09:51,nw_src=10.0.0.2,nw_dst=10.0.0.3,nw_tos=0,icmp_type=8,icmp_code=0 actions=output:"s1-eth3"
+ cookie=0x0, duration=28.303s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,icmp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=72:0f:ec:7d:87:aa,nw_src=10.0.0.3,nw_dst=10.0.0.2,nw_tos=0,icmp_type=0,icmp_code=0 actions=output:"s1-eth2"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl add-flow s1 "in_port=2,actions=drop"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl add-flow s1 "in_port=1,actions=output:3"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl dump-flows s1
+ cookie=0x0, duration=17.692s, table=0, n_packets=0, n_bytes=0, in_port="s1-eth2" actions=drop
+ cookie=0x0, duration=12.569s, table=0, n_packets=0, n_bytes=0, in_port="s1-eth1" actions=output:"s1-eth3"
+ubuntu@assisting-frog:~/mininet/examples$ sudo ovs-ofctl dump-flows s1
+ cookie=0x0, duration=30.072s, table=0, n_packets=1, n_bytes=98, idle_timeout=60, priority=65535,icmp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=82:6d:74:74:b9:7f,nw_src=10.0.0.3,nw_dst=10.0.0.1,nw_tos=0,icmp_type=0,icmp_code=0 actions=output:"s1-eth1"
+ cookie=0x0, duration=24.994s, table=0, n_packets=1, n_bytes=42, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=82:6d:74:74:b9:7f,arp_spa=10.0.0.3,arp_tpa=10.0.0.1,arp_op=1 actions=output:"s1-eth1"
+ cookie=0x0, duration=24.993s, table=0, n_packets=0, n_bytes=0, idle_timeout=60, priority=65535,arp,in_port="s1-eth3",vlan_tci=0x0000,dl_src=e2:03:64:5a:09:51,dl_dst=82:6d:74:74:b9:7f,arp_spa=10.0.0.3,arp_tpa=10.0.0.1,arp_op=2 actions=output:"s1-eth1"
+ cookie=0x0, duration=57.371s, table=0, n_packets=4, n_bytes=224, in_port="s1-eth2" actions=drop
+ cookie=0x0, duration=52.248s, table=0, n_packets=4, n_bytes=280, in_port="s1-eth1" actions=output:"s1-eth3"
+ubuntu@assisting-frog:~/mininet/examples$ 
